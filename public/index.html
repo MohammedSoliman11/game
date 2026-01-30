@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بنك الحظ - لعبة أونلاين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>بنك الحظ</h1>
+      <p class="subtitle">العب مع أصدقائك على نفس الشبكة</p>
+      <div id="connection-status" class="status disconnected">غير متصل</div>
+    </header>
+
+    <div id="lobby" class="panel">
+      <div class="share-link-box">
+        <label>رابط اللعبة (شاركه مع اللاعبين على نفس الشبكة):</label>
+        <div class="link-row">
+          <input type="text" id="game-link" readonly value="" />
+          <button type="button" id="btn-copy-link" title="نسخ الرابط">نسخ</button>
+        </div>
+      </div>
+      <div class="lobby-form">
+        <input type="text" id="player-name" placeholder="اسمك" maxlength="20" />
+        <button id="btn-join">ادخل الغرفة</button>
+      </div>
+      <div id="players-list" class="players-list"></div>
+      <button id="btn-start" class="btn-start" disabled>ابدأ اللعبة (يحتاج 2 لاعبين)</button>
+    </div>
+
+    <main id="game-area" class="game-area hidden">
+      <div class="board-wrap">
+        <div id="board" class="board"></div>
+        <div id="pawns" class="pawns"></div>
+      </div>
+      <aside class="sidebar">
+        <div class="dice-section">
+          <div id="dice" class="dice">
+            <span class="die" id="die1">0</span>
+            <span class="die" id="die2">0</span>
+          </div>
+          <p id="action-message" class="action-message"></p>
+          <div class="turn-buttons">
+            <button id="btn-roll" class="btn-roll">اطرح النرد</button>
+            <button id="btn-buy" class="btn-buy hidden">اشترِ العقار</button>
+            <button id="btn-end-turn" class="btn-end-turn hidden">انهِ الدور</button>
+          </div>
+        </div>
+        <div id="players-panel" class="players-panel"></div>
+      </aside>
+    </main>
+
+    <div id="winner-panel" class="winner-panel hidden">
+      <h2>الفائز</h2>
+      <p id="winner-name"></p>
+      <button id="btn-play-again">لعبة جديدة</button>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
